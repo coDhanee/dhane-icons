@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GarisIkon — Minimalist Line Icon Library</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- JSZip CDN for client-side ZIP export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- Top Navbar -->
+  <header class="border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between gap-4">
+      <!-- Brand -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-0 bg-black text-white flex items-center justify-center shadow-sm shadow-brand-600/30">
+          <img src="assets/logo.png" alt="logo" width="26">
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight">DhaneIcons</h1>
+            <span id="total-count-badge" class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-white text-black-700 dark:text-black border border-black dark:border-brand-500/30">
+              42 Ikon
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">Pustaka Ikon Minimalist Line — 100% Client-Side</p>
+        </div>
+      </div>
+
+      <!-- Right Controls: ZIP & Theme Toggle -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="download-zip-btn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-0 text-xs sm:text-sm font-semibold bg-black hover:bg-white hover:text-black border border-black text-white shadow-sm transition-all active:scale-95">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span class="hidden sm:inline">Unduh Semua (.ZIP)</span>
+          <span class="sm:hidden">.ZIP</span>
+        </button>
+
+        <button id="theme-toggle-btn" type="button" aria-label="Ganti Tema Gelap atau Terang" class="p-2.5 rounded-0 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="icon-sun" class="hidden dark:block" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="icon-moon" class="block dark:hidden" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero & Search Bar -->
+  <section class="bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <div class="max-w-2xl mx-auto text-center">
+        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-3">
+          Ikon Garis Minimalis yang Cepat & Seragam
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mb-6">
+          Cari, atur ukuran, ketebalan garis, dan warna secara real-time. Salin kode SVG atau JSX langsung ke proyek Anda tanpa login.
+        </p>
+
+        <!-- Search Input -->
+        <div class="relative max-w-xl mx-auto">
+          <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </div>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Cari ikon (misal: rumah, home, panah, keranjang, file)..."
+            class="w-full pl-11 pr-10 py-3.5 rounded-0 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm sm:text-base text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500 transition-all shadow-sm"
+          />
+          <button id="clear-search-btn" type="button" class="hidden absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" aria-label="Hapus pencarian">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="category-pills" class="mt-5 flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <!-- Pills rendered by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky Live Customizer Toolbar -->
+  <div class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-lg border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+
+        <!-- Color Picker + Presets -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Warna</span>
+          <div class="flex items-center gap-2 bg-slate-100 dark:bg-slate-800 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700">
+            <input id="color-picker" type="color" value="#1e293b" class="w-6 h-6 rounded-md cursor-pointer border-0 bg-transparent p-0" aria-label="Pilih Warna Ikon" />
+            <input id="color-hex-input" type="text" value="#1e293b" maxlength="7" class="w-20 bg-transparent text-xs font-mono font-semibold text-slate-800 dark:text-slate-100 focus:outline-none uppercase" aria-label="Kode HEX Warna" />
+          </div>
+          <!-- Preset Swatches -->
+          <div id="color-presets" class="flex items-center gap-1.5">
+            <button type="button" data-color="#1e293b" class="w-6 h-6 rounded-full bg-slate-800 ring-2 ring-offset-2 ring-transparent hover:scale-110 transition-transform" title="Slate Gelap"></button>
+            <button type="button" data-color="#000000" class="w-6 h-6 rounded-full bg-black ring-2 ring-offset-2 ring-transparent hover:scale-110 transition-transform" title="Hitam"></button>
+            <button type="button" data-color="#4f46e5" class="w-6 h-6 rounded-full bg-indigo-600 ring-2 ring-offset-2 ring-transparent hover:scale-110 transition-transform" title="Indigo"></button>
+            <button type="button" data-color="#0ea5e9" class="w-6 h-6 rounded-full bg-sky-500 ring-2 ring-offset-2 ring-transparent hover:scale-110 transition-transform" title="Biru Langit"></button>
+            <button type="button" data-color="#10b981" class="w-6 h-6 rounded-full bg-emerald-500 ring-2 ring-offset-2 ring-transparent hover:scale-110 transition-transform" title="Hijau Zamrud"></button>
+            <button type="button" data-color="#f43f5e" class="w-6 h-6 rounded-full bg-rose-500 ring-2 ring-offset-2 ring-transparent hover:scale-110 transition-transform" title="Merah Mawar"></button>
+            <button type="button" data-color="#f59e0b" class="w-6 h-6 rounded-full bg-amber-500 ring-2 ring-offset-2 ring-transparent hover:scale-110 transition-transform" title="Kuning Amber"></button>
+            <button type="button" data-color="#f8fafc" class="w-6 h-6 rounded-full bg-slate-50 border border-slate-300 ring-2 ring-offset-2 ring-transparent hover:scale-110 transition-transform" title="Putih (Untuk Dark Mode)"></button>
+          </div>
+        </div>
+
+        <!-- Sliders: Size & Stroke Width -->
+        <div class="flex flex-wrap items-center gap-4 sm:gap-6">
+          <!-- Size Slider -->
+          <div class="flex items-center gap-3 flex-1 sm:flex-initial min-w-[180px]">
+            <label for="size-slider" class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 whitespace-nowrap">
+              Ukuran: <span id="size-value" class="text-black dark:text-brand-100 font-mono">24px</span>
+            </label>
+            <input id="size-slider" type="range" min="16" max="64" step="2" value="24" class="w-full sm:w-28 bg-slate-200 dark:bg-slate-700" />
+          </div>
+
+          <!-- Stroke Width Slider -->
+          <div class="flex items-center gap-3 flex-1 sm:flex-initial min-w-[170px]">
+            <label for="stroke-slider" class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 whitespace-nowrap">
+              Garis: <span id="stroke-value" class="text-black dark:text-brand-100 font-mono">2px</span>
+            </label>
+            <input id="stroke-slider" type="range" min="1" max="2.5" step="0.5" value="2" class="w-full sm:w-24 bg-slate-200 dark:bg-slate-700" />
+          </div>
+
+          <!-- Reset Button -->
+          <button id="reset-customizer-btn" type="button" class="text-xs font-semibold text-slate-500 hover:text-brand-600 dark:text-slate-400 dark:hover:text-brand-100 transition-colors">
+            Reset
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Icon Grid Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Status Bar -->
+    <div class="flex items-center justify-between mb-5">
+      <p id="results-info" class="text-sm text-slate-500 dark:text-slate-400">
+        Menampilkan <span class="font-semibold text-slate-900 dark:text-white">42</span> ikon
+      </p>
+      <p class="text-xs text-slate-400 dark:text-slate-500 hidden sm:block">
+        Klik atau arahkan kursor ke kartu ikon untuk menyalin & mengunduh
+      </p>
+    </div>
+
+    <!-- Responsive Grid: 2 cols mobile, 4 tablet, 6 desktop -->
+    <div id="icon-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5 sm:gap-4">
+      <!-- Icon cards rendered dynamically via JS -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden py-20 text-center">
+      <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-slate-100 dark:bg-slate-900 flex items-center justify-center text-slate-400">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          <line x1="8" y1="11" x2="14" y2="11"/>
+        </svg>
+      </div>
+      <h3 class="text-base font-bold text-slate-800 dark:text-slate-200 mb-1">Ikon tidak ditemukan</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Coba gunakan kata kunci lain seperti "rumah", "panah", "video", atau "file".</p>
+      <button id="empty-reset-btn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 text-white hover:bg-brand-700 transition-colors">
+        Tampilkan Semua Ikon
+      </button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 py-6 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <p>&copy; 2026 <strong class="text-slate-700 dark:text-slate-200">DhaneIcons</strong> — Static Single-Theme Icon Library.</p>
+      <p>Berjalan 100% di sisi klien (Zero Backend) • Dibuat untuk Kecepatan Maksimal</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-200">
+    <div class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-lg text-sm font-semibold">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-emerald-400 dark:text-emerald-600">
+        <polyline points="20 6 9 17 4 12"/>
+      </svg>
+      <span id="toast-message">Disalin!</span>
+    </div>
+  </div>
+
+  <!-- Application Logic (Vanilla JS) -->
+  <script src="script.js"></script>
+</body>
+</html>
